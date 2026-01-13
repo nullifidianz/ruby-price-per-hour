@@ -1,0 +1,93 @@
+<div class="container">
+  <div class="items-header">
+    <div>
+      <h1>Meus Itens</h1>
+      <p class="user-info"><%= current_user.name.present? ? current_user.name : current_user.email %></p>
+    </div>
+    <div>
+      <%= link_to "Configurações", edit_user_path, class: "btn btn-secondary" %>
+      <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "btn btn-danger" %>
+    </div>
+  </div>
+
+  <% if current_user.hourly_rate.nil? || current_user.hours_per_day.nil? %>
+    <div class="alert">
+      <strong>Configuração necessária</strong><br>
+      Configure sua taxa horária e horas trabalhadas por dia para começar a calcular.
+      <div style="margin-top: 1rem;">
+        <%= link_to "Configurar agora", edit_user_path, class: "btn btn-primary" %>
+      </div>
+    </div>
+  <% else %>
+    <div class="info-card">
+      <strong>Renda Diária:</strong> R$ <%= sprintf("%.2f", current_user.daily_income) %><br>
+      <span style="font-size: 0.875rem; color: var(--gray-600);">R$ <%= sprintf("%.2f", current_user.hourly_rate) %>/hora × <%= sprintf("%.1f", current_user.hours_per_day) %> horas/dia</span>
+    </div>
+  <% end %>
+
+  <div style="margin-bottom: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+    <% if current_user.hourly_rate.present? && current_user.hours_per_day.present? %>
+      <%= link_to "Adicionar Projeto", new_item_path(item_type: 'project'), class: "btn btn-success" %>
+      <%= link_to "Adicionar Compra", new_item_path(item_type: 'purchase'), class: "btn btn-primary" %>
+    <% else %>
+      <button class="btn btn-success" disabled>Adicionar Projeto</button>
+      <button class="btn btn-primary" disabled>Adicionar Compra</button>
+    <% end %>
+  </div>
+
+  <% projects = @items.select { |i| i.project? } %>
+  <% purchases = @items.select { |i| i.purchase? } %>
+
+  <% if projects.any? %>
+    <h2 class="section-title">Projetos</h2>
+    <ul class="items-list">
+      <% projects.each do |item| %>
+        <li>
+          <strong><%= item.name %></strong>
+          <div style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+            <span style="color: var(--gray-600);">Vou ganhar: R$ <%= sprintf("%.2f", item.price) %></span>
+            <% if item.required_days %>
+              <span style="color: var(--success); font-weight: 600;">
+                <%= item.required_days %> <%= item.required_days == 1 ? 'dia' : 'dias' %> de trabalho
+              </span>
+            <% else %>
+              <span style="color: var(--danger); font-size: 0.875rem;">Configure seu perfil para calcular</span>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <% if purchases.any? %>
+    <h2 class="section-title">Itens que Quero Comprar</h2>
+    <ul class="items-list">
+      <% purchases.each do |item| %>
+        <li>
+          <strong><%= item.name %></strong>
+          <div style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+            <span style="color: var(--gray-600);">Custa: R$ <%= sprintf("%.2f", item.price) %></span>
+            <% if item.required_days %>
+              <span style="color: var(--warning); font-weight: 600;">
+                Equivale a <%= item.required_days %> <%= item.required_days == 1 ? 'dia' : 'dias' %> de trabalho
+              </span>
+            <% else %>
+              <span style="color: var(--danger); font-size: 0.875rem;">Configure seu perfil para calcular</span>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <% if @items.empty? %>
+    <div class="empty-state">
+      <p>Nenhum item cadastrado ainda.</p>
+      <% if current_user.hourly_rate.present? && current_user.hours_per_day.present? %>
+        <%= link_to "Criar primeiro projeto", new_item_path(item_type: 'project'), class: "btn btn-success" %>
+      <% else %>
+        <%= link_to "Configurar perfil", edit_user_path, class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,40 @@
+<div class="container">
+  <h1>Configurações</h1>
+  <p style="color: var(--gray-600); margin-bottom: 2rem;">Configure sua taxa horária e carga horária diária para calcular automaticamente quantos dias de trabalho são necessários para cada projeto.</p>
+
+  <%= form_with model: @user, url: user_path, local: true do |f| %>
+    <% if @user.errors.any? %>
+      <div class="alert">
+        <ul style="list-style: none; padding: 0;">
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :hourly_rate, "Taxa Horária (R$)" %>
+      <%= f.number_field :hourly_rate, step: 0.01, placeholder: "Ex: 50.00", value: @user.hourly_rate %>
+      <small>Quanto você cobra por hora trabalhada</small>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :hours_per_day, "Horas Trabalhadas por Dia" %>
+      <%= f.number_field :hours_per_day, step: 0.1, placeholder: "Ex: 8.0", value: @user.hours_per_day %>
+      <small>Quantas horas você trabalha efetivamente por dia</small>
+    </div>
+
+    <% if @user.hourly_rate.present? && @user.hours_per_day.present? %>
+      <div class="info-card">
+        <strong>Renda Diária Calculada:</strong> R$ <%= sprintf("%.2f", @user.daily_income) %><br>
+        <span style="font-size: 0.875rem; color: var(--gray-600);">Baseado nas suas configurações acima</span>
+      </div>
+    <% end %>
+
+    <div class="form-actions">
+      <%= f.submit "Salvar", class: "btn btn-success" %>
+      <%= link_to "Voltar", items_path, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

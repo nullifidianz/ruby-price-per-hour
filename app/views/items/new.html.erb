@@ -1,0 +1,33 @@
+<div class="container">
+  <h1><%= params[:item_type] == 'purchase' ? 'Nova Compra' : 'Novo Projeto' %></h1>
+
+  <%= form_with model: [@item], local: true do |f| %>
+    <% if @item.errors.any? %>
+      <div class="alert">
+        <ul style="list-style: none; padding: 0;">
+          <% @item.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= f.hidden_field :item_type, value: params[:item_type] || 'project' %>
+
+    <div class="form-group">
+      <%= f.label :name, params[:item_type] == 'purchase' ? "Nome do Item" : "Nome do Projeto" %>
+      <%= f.text_field :name, placeholder: params[:item_type] == 'purchase' ? "Ex: Televisão 55 polegadas" : "Ex: Desenvolvimento de API REST" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :price, params[:item_type] == 'purchase' ? "Valor do Item (R$)" : "Valor do Projeto (R$)" %>
+      <%= f.number_field :price, step: 0.01, placeholder: "0.00" %>
+      <small><%= params[:item_type] == 'purchase' ? "Quanto custa este item que você quer comprar" : "Valor total que você vai cobrar por este projeto" %></small>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit params[:item_type] == 'purchase' ? "Adicionar Compra" : "Criar Projeto", class: params[:item_type] == 'purchase' ? "btn btn-primary" : "btn btn-success" %>
+      <%= link_to "Cancelar", items_path, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
