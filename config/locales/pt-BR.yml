@@ -1,0 +1,29 @@
+pt-BR:
+  activerecord:
+    models:
+      user: "usuário"
+    attributes:
+      user:
+        name: "Nome de usuário"
+        email: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmar senha"
+    errors:
+      models:
+        user:
+          attributes:
+            name:
+              blank: "não pode ficar em branco"
+              too_short: "deve ter pelo menos %{count} caracteres"
+              too_long: "deve ter no máximo %{count} caracteres"
+            email:
+              blank: "não pode ficar em branco"
+              invalid: "deve ser um email válido"
+              taken: "já está em uso"
+            password:
+              blank: "não pode ficar em branco"
+              too_short: "deve ter pelo menos %{count} caracteres"
+              too_long: "deve ter no máximo %{count} caracteres"
+              password_strength: "não atende aos requisitos de segurança"
+            password_confirmation:
+              confirmation: "não confere com a senha"
