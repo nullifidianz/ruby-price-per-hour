@@ -1,0 +1,61 @@
+<div class="devise-form">
+  <h2>Criar conta</h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="field">
+      <%= f.label :name, "Nome de usuário" %>
+      <%= f.text_field :name, autofocus: true, placeholder: "Seu nome", class: resource.errors[:name].any? ? "field-error" : "" %>
+      <% if resource.errors[:name].any? %>
+        <div class="field-error-message">
+          <%= resource.errors[:name].first %>
+        </div>
+      <% else %>
+        <small style="display: block; margin-top: 0.375rem; color: var(--gray-500); font-size: 0.875rem;">Entre 2 e 50 caracteres</small>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= f.label :email, "E-mail" %>
+      <%= f.email_field :email, autocomplete: "email", placeholder: "seu@email.com", class: resource.errors[:email].any? ? "field-error" : "" %>
+      <% if resource.errors[:email].any? %>
+        <div class="field-error-message">
+          <%= resource.errors[:email].first %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password, "Senha" %>
+      <%= f.password_field :password, autocomplete: "new-password", placeholder: "••••••••", class: resource.errors[:password].any? ? "field-error" : "" %>
+      <% if resource.errors[:password].any? %>
+        <div class="field-error-message">
+          <%= resource.errors[:password].first %>
+        </div>
+      <% else %>
+        <small style="display: block; margin-top: 0.375rem; color: var(--gray-500); font-size: 0.875rem;">
+          Mínimo de 8 caracteres, incluindo: maiúscula, minúscula, número e caractere especial (!@#$%^&*)
+        </small>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password_confirmation, "Confirmar senha" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "••••••••", class: resource.errors[:password_confirmation].any? ? "field-error" : "" %>
+      <% if resource.errors[:password_confirmation].any? %>
+        <div class="field-error-message">
+          <%= resource.errors[:password_confirmation].first %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Criar conta" %>
+    </div>
+  <% end %>
+
+  <div class="shared-links">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

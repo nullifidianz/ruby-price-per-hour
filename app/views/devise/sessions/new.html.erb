@@ -1,0 +1,32 @@
+<div class="devise-form">
+  <h2>Entrar na sua conta</h2>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="field">
+      <%= f.label :email, "E-mail" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "seu@email.com" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password, "Senha" %>
+      <%= f.password_field :password, autocomplete: "current-password", placeholder: "••••••••" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div class="field" style="display: flex; align-items: center;">
+        <%= f.check_box :remember_me, style: "width: auto; margin-right: 0.5rem;" %>
+        <%= f.label :remember_me, "Lembrar-me", style: "margin-bottom: 0; font-weight: 400;" %>
+      </div>
+    <% end %>
+
+    <div class="actions">
+      <%= f.submit "Entrar" %>
+    </div>
+  <% end %>
+
+  <div class="shared-links">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>
